@@ -332,6 +332,8 @@ function Headline({ text }) {
  * - plays while on screen, pauses when scrolled away
  */
 function HeroVideo({ src, poster, media, position = "50% 50%", eager = false }) {
+    // The Framer canvas doesn't paint video: show the still frame while editing.
+    const onCanvas = RenderTarget.current() === RenderTarget.canvas
     const ref = React.useRef<HTMLVideoElement>(null)
     const [useVideo, setUseVideo] = React.useState(false)
 
@@ -343,7 +345,7 @@ function HeroVideo({ src, poster, media, position = "50% 50%", eager = false }) 
         const saveData = !!(conn && conn.saveData)
 
         const update = () =>
-            setUseVideo(fits.matches && !reduce.matches && !saveData)
+            setUseVideo(!onCanvas && fits.matches && !reduce.matches && !saveData)
         update()
 
         fits.addEventListener?.("change", update)
@@ -352,7 +354,7 @@ function HeroVideo({ src, poster, media, position = "50% 50%", eager = false }) 
             fits.removeEventListener?.("change", update)
             reduce.removeEventListener?.("change", update)
         }
-    }, [media])
+    }, [media, onCanvas])
 
     React.useEffect(() => {
         const video = ref.current
