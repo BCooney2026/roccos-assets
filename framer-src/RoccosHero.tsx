@@ -143,8 +143,9 @@ export default function RoccosHero(props) {
     }
 
     return (
-        <section id="top" className={onCanvas ? "rh rh-static" : "rh"}>
+        <section id="top" className="rh-wrap">
             <style>{CSS}</style>
+            <div className={onCanvas ? "rh rh-static" : "rh"}>
 
             {/* Phone only: full-bleed video behind everything */}
             <div className="rh-phonebg" aria-hidden="true">
@@ -297,6 +298,7 @@ export default function RoccosHero(props) {
                     </div>
                 </div>
             </div>
+            </div>
         </section>
     )
 }
@@ -402,6 +404,7 @@ function HeroVideo({ src, poster, media, position = "50% 50%", eager = false }) 
 }
 
 const CSS = `
+.rh-wrap { container: rh / inline-size; width: 100%; display: block; }
 .rh {
     position: relative;
     isolation: isolate;
@@ -488,7 +491,7 @@ const CSS = `
 .rh-h1 {
     margin: 20px 0 22px;
     font-family: ${F.display}; font-weight: 700;
-    font-size: clamp(54px, 6.1vw, 96px); line-height: .94;
+    font-size: clamp(54px, 6.4cqw, 96px); line-height: .94;
     letter-spacing: -.005em; text-transform: uppercase; color: ${C.ivory};
 }
 .rh-line { display: block; }
@@ -557,15 +560,15 @@ const CSS = `
 .rh-static .rh-in { animation: none; }
 
 /* Short laptops */
-@media (min-width: 900px) and (max-height: 820px) {
+@media (max-height: 820px) { @container rh (min-width: 900px) {
     .rh-grid { padding-top: 24px; padding-bottom: 40px; }
-    .rh-h1 { font-size: clamp(50px, 5.4vw, 84px); margin: 14px 0 16px; }
+    .rh-h1 { font-size: clamp(50px, 5.6cqw, 84px); margin: 14px 0 16px; }
     .rh-sub { font-size: 17.5px; }
     .rh-ctas { margin-top: 24px; }
-}
+} }
 
-/* PHONE */
-@media (max-width: 899px) {
+/* PHONE (by the component's own width, so the Framer canvas Phone frame matches the live site) */
+@container rh (max-width: 899px) {
     .rh { min-height: clamp(640px, 100svh, 900px); }
     .rh-phonebg { display: block; position: absolute; inset: 0; z-index: 0; }
     .rh-phoneshade {
@@ -588,7 +591,7 @@ const CSS = `
     .rh-grid { grid-template-columns: 1fr; align-items: end; padding: 24px 20px 30px; gap: 0; }
     .rh-eyebrow { font-size: 12.5px; letter-spacing: .2em; gap: 10px; text-shadow: 0 1px 10px rgba(0,0,0,.8); }
     .rh-rule { width: 26px; }
-    .rh-h1 { font-size: clamp(44px, 12.6vw, 64px); margin: 12px 0 14px; text-shadow: 0 2px 24px rgba(0,0,0,.55); }
+    .rh-h1 { font-size: clamp(44px, 12.6cqw, 64px); margin: 12px 0 14px; text-shadow: 0 2px 24px rgba(0,0,0,.55); }
     .rh-sub { font-size: 16.5px; line-height: 1.5; color: ${C.ivory}; text-shadow: 0 1px 12px rgba(0,0,0,.8); }
     .rh-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
     .rh-btn { min-height: 52px; padding: 0 12px; font-size: 16px !important; }
