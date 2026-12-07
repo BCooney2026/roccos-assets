@@ -6,8 +6,8 @@ import { addPropertyControls, ControlType } from "framer"
  * JERSEY SHORE AFTER DARK VERSION (Dec 7, 2026)
  *
  * Desktop (900px and up): copy on the left, framed panels on the right
- *   - tall panel: slice-pull video (stock)
- *   - top right: pie in the deck oven video (stock)
+ *   - wide top panel: slice-pull video (stock)
+ *   - bottom left: pie in the deck oven video (stock)
  *   - bottom right: George's real Jersey Shore photo (Slice shoot)
  * Phone: full-bleed vertical slice-pull video behind the copy, dark gradient.
  *
@@ -255,7 +255,7 @@ export default function RoccosHero(props) {
                                 src={HERO + "hero-pull-1280.mp4"}
                                 poster={HERO + "hero-pull-poster.jpg"}
                                 media={DESKTOP_MQ}
-                                position="38% 50%"
+                                position="50% 62%"
                                 eager
                             />
                         </div>
@@ -511,13 +511,13 @@ const CSS = `
 /* PANELS (desktop) */
 .rh-panels {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.45fr 1fr;
     gap: 16px;
     height: clamp(440px, 64svh, 620px);
 }
 .rh-panel { position: relative; min-height: 0; }
-.rh-panel-main { grid-row: 1 / span 2; }
+.rh-panel-main { grid-column: 1 / span 2; }
 .rh-panel-main::before {
     content: ""; position: absolute; inset: 18px -18px -18px 18px;
     border: 1px solid ${C.goldLine}; border-radius: ${RADIUS}px; pointer-events: none;
@@ -529,7 +529,7 @@ const CSS = `
 }
 .rh-media .rh-fill { transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
 .rh-panel:hover .rh-fill { transform: scale(1.04); }
-.rh-panel-top .rh-media { border-top: 3px solid ${C.tomato}; }
+.rh-panel-top .rh-media { border-bottom: 3px solid ${C.tomato}; }
 .rh-caption {
     position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px;
     display: flex; flex-direction: column; gap: 2px;
