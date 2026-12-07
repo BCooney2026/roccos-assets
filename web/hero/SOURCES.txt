@@ -1,0 +1,11 @@
+Rocco's website hero clips (added Dec 7, 2026). ALL STOCK from Pexels (free license, no attribution required).
+Stock = unpriced brand spot: never put item names or prices over these.
+
+hero-pull-1280.mp4            Pexels 3752508, first 4.3s slowed to 5.6s (slice pull, pepperoni). Desktop.
+hero-oven-1280.mp4            Pexels 6176588, 1.6s to 14.8s (pie in glowing deck oven). Desktop.
+hero-pull-phone-720.mp4       Pexels 17512966, first 7.0s (vertical slice pull). Phone.
+hero-pepperoni-phone-720.mp4  Pexels 34174957, full 7.1s (vertical pepperoni close-up). Phone.
+*-poster.jpg                  First frame of each, shown before the video loads (fast LCP).
+
+Encoding: H.264 CRF 25, 30fps, no audio, faststart. Replace with George's real footage when available
+(new folder, e.g. web/hero/v2/, so jsDelivr cache never serves the old file).
