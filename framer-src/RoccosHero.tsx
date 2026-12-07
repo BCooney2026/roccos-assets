@@ -1,5 +1,5 @@
 import * as React from "react"
-import { addPropertyControls, ControlType } from "framer"
+import { addPropertyControls, ControlType, RenderTarget } from "framer"
 
 /**
  * Rocco's Pizza: Hero Section
@@ -106,6 +106,10 @@ export default function RoccosHero(props) {
 
     useRoccosFonts()
 
+    // Framer's canvas freezes CSS animations, which would leave the copy invisible
+    // while editing. No entrance animation on the canvas, only on the real site.
+    const onCanvas = RenderTarget.current() === RenderTarget.canvas
+
     const logoSrc = logoImage || DEFAULT_LOGO
     const phoneNumber = phone || PHONE
 
@@ -139,7 +143,7 @@ export default function RoccosHero(props) {
     }
 
     return (
-        <section id="top" className="rh">
+        <section id="top" className={onCanvas ? "rh rh-static" : "rh"}>
             <style>{CSS}</style>
 
             {/* Phone only: full-bleed video behind everything */}
@@ -550,6 +554,7 @@ const CSS = `
 /* ENTRANCE */
 @keyframes rhUp { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
 .rh-in { animation: rhUp 800ms cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+.rh-static .rh-in { animation: none; }
 
 /* Short laptops */
 @media (min-width: 900px) and (max-height: 820px) {
