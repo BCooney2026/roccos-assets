@@ -1,15 +1,5 @@
 import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
-import {
-    C,
-    F,
-    ASSETS,
-    RADIUS,
-    PHONE,
-    ORDER_URL,
-    useRoccosFonts,
-    telHref,
-} from "./RoccosTheme.tsx"
 
 /**
  * Rocco's Pizza: Hero Section
@@ -32,12 +22,65 @@ import {
  *
  * Headline: "|" starts a new line, *word* becomes the gold italic accent.
  *
- * Needs RoccosTheme.tsx in the same project.
+ * Theme values are inlined below for now (same as framer-src/RoccosTheme.tsx).
  * Homepage section IDs used by the nav: #reviews (RoccosReviews), #contact (RoccosFooter).
  *
  * @framerSupportedLayoutWidth any
  * @framerSupportedLayoutHeight auto
  */
+
+
+/* ---- THEME (temporary copy of RoccosTheme.tsx; move out once that code file exists in Framer) ---- */
+const ASSETS = "https://bcooney2026.github.io/roccos-assets/"
+
+const C = {
+    bg: "#171411",
+    surface: "#25201c",
+    tomato: "#d1402f",
+    tomatoHot: "#e4513b",
+    gold: "#d8ab69",
+    price: "#f6cd86",
+    ivory: "#fffaf3",
+    ivory2: "#d8c8b5",
+    goldLine: "rgba(216,171,105,.55)",
+    hairline: "rgba(255,250,243,.14)",
+}
+
+const F = {
+    display: '"Oswald", "Arial Narrow", Impact, sans-serif',
+    label: '"Barlow Semi Condensed", "Arial Narrow", sans-serif',
+    body: '"Barlow", system-ui, -apple-system, "Segoe UI", sans-serif',
+    accent: '"Playfair Display", Georgia, "Times New Roman", serif',
+}
+
+// Small corners everywhere. The old site used 16px+ glass cards.
+const RADIUS = 3
+
+const PHONE = "610-935-2202"
+const ORDER_URL = "https://roccospizzarestaurantmenu.com/"
+
+const FONT_CSS = ASSETS + "web/fonts/fonts.css"
+const FONT_LINK_ID = "roccos-fonts"
+
+/** Adds the font stylesheet to the page once, no matter how many components ask. */
+function useRoccosFonts() {
+    React.useEffect(() => {
+        if (typeof document === "undefined") return
+        if (document.getElementById(FONT_LINK_ID)) return
+        const link = document.createElement("link")
+        link.id = FONT_LINK_ID
+        link.rel = "stylesheet"
+        link.href = FONT_CSS
+        document.head.appendChild(link)
+    }, [])
+}
+
+/** "610-935-2202" -> "+16109352202" for tel: links. */
+function telHref(phone: string) {
+    const digits = String(phone || PHONE).replace(/\D/g, "")
+    return "tel:+" + (digits.length === 10 ? "1" + digits : digits)
+}
+/* ---- END THEME ---- */
 
 const MENU_URL = "/menu"
 const CATERING_URL = "/catering"
