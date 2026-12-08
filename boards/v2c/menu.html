@@ -1411,7 +1411,10 @@
    * Nov 20 to Dec 31, otherwise "your next party". CATER_QR: put a QR Tiger
    * dynamic code (boards/img/qr-catering.png) here once it exists; empty = no QR.
    */
-  const CATER_QR = "";
+  // QR Tiger dynamic code "Rocco's TV - Catering" (https://qr1.be/PMC0A3, made Dec 7),
+  // pointing at the catering page. Change where it goes in QR Tiger; never rebuild this.
+  // Recolored from QR Tiger blue to Rocco's near-black on cream; still decodes.
+  const CATER_QR = "qr-catering.png";
   function cateringPanel() {
     const md = RS.today().slice(5);
     const headline = md >= "11-20" ? "Let Rocco’s cater your holiday party" : "Let Rocco’s cater your next party";
