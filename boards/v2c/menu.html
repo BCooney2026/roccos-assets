@@ -124,6 +124,8 @@
   .row .d { grid-column: 1 / -1; font-weight: 500; font-size: calc(20px * var(--fs)); line-height: 1.12; color: var(--ivory-3); margin-top: 1px; text-wrap: balance; }
   .row.sub .n { font-weight: 500; color: #efe4d4; padding-left: 18px; }
   .row.note .n, .row.note .price { font-size: calc(20px * var(--fs)); font-weight: 500; color: var(--ivory-3); }
+  .row.note .n { white-space: normal; line-height: 1.2; }
+  .row.note .n b { color: var(--gold); font-family: "Oswald", sans-serif; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; font-size: .9em; margin-right: 6px; }   /* gold ADD-ONS label (Ludwig's style, Dec 7) */
   .row.hot .n { color: #fff; } .row.hot .price { color: #ff6a55; }
   .row .lbl { font-family: "Oswald", sans-serif; font-weight: 500; font-size: .56em; letter-spacing: .14em; color: var(--gold); margin: 0 5px 0 12px; text-transform: uppercase; }
   .row .lbl:first-child { margin-left: 0; }
@@ -207,6 +209,35 @@
     box-shadow: 0 26px 60px rgba(0, 0, 0, .6), inset 0 0 0 3px rgba(255, 255, 255, .13), 0 0 0 7px rgba(216, 171, 105, .34); color: #fff; }
   .medal .price { font-size: 96px; line-height: 1; }
   .medal small { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 19px; letter-spacing: .26em; text-transform: uppercase; margin-top: 6px; opacity: .9; }
+  /* Soup of the Day scenes (TV 2, live from the tablet) + gold price medal. Ported from Ludwig's, Dec 7. */
+  .soupcard { position: relative; z-index: 1; width: 426px; align-self: center; }
+  /* Dimmed photo of one of today's soups behind the list (fades out top and bottom). */
+  .soupbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .32;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent);
+            mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent); }
+  .soupcard ul { list-style: none; margin: 0; padding: 0; --sz: 44px; }
+  .soupcard li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+    padding: calc(var(--sz) * .3) 0; border-top: 1px solid var(--hair); }
+  .soupcard li:first-child { border-top: 0; }
+  .soupcard .nm { flex: 1; min-width: 0; font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-style: italic;
+    font-size: var(--sz); line-height: 1.02; color: var(--ivory); text-shadow: 0 6px 24px rgba(0, 0, 0, .5); }
+  .soupcard .tg { flex: none; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 16px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+  .slide.on .soupcard li { animation: drop .7s var(--ease) both; }
+  /* No photo for any of today's soups: bigger centered names between two
+     gold rules, over a warm glow, so one or two soups fill the window. */
+  .soupcard.solo { text-align: center; padding: 46px 0; }
+  .soupcard.solo::before { content: ""; position: absolute; inset: -60px -40px; z-index: -1;
+    background: radial-gradient(closest-side, rgba(216, 171, 105, .22), rgba(216, 171, 105, .07) 60%, transparent); }
+  .soupcard.solo ul::before, .soupcard.solo ul::after { content: ""; display: block; width: 140px; height: 2px; margin: 0 auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .soupcard.solo ul::before { margin-bottom: 34px; }
+  .soupcard.solo ul::after { margin-top: 34px; }
+  .soupcard.solo li { flex-direction: column; align-items: center; gap: 10px; }
+  .soupcard.solo .nm { overflow-wrap: break-word; }
+  .slide.on .soupcard.solo ul::before, .slide.on .soupcard.solo ul::after { animation: fadein 1.2s ease .4s both; }
+  .medal.gold { background: radial-gradient(circle at 34% 28%, #f8e2ad, var(--gold) 52%, #8c6a2c); color: #1d160e; }
+  .medal.gold .price sup { color: #1d160e; }
   /* Brand card (Boar's Head, Rocco's) */
   .brandart { width: 430px; }
   .brandart img { display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 26px rgba(0, 0, 0, .6)); }
@@ -310,6 +341,35 @@
   @keyframes pop { from { transform: rotate(45deg) scale(0); } to { transform: rotate(45deg) scale(1); } }
   @keyframes land { 0% { opacity: 0; transform: scale(1.3); filter: blur(14px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; filter: none; } }
   @keyframes shine { 0% { opacity: 1; background-position: 120% 0; } 40% { opacity: 1; background-position: -20% 0; } 41%, 100% { opacity: 0; background-position: -20% 0; } }
+  /* Catering panel (tablet headline + message): its own warm, gold-trimmed
+     panel across the top of the Today card, headline in the slide serif, and a
+     slow gold sheen so it catches the eye (Brian: the plain version got missed). */
+  .today .cater { position: relative; overflow: hidden; margin: -16px -22px 14px -27px; padding: 17px 22px 18px 22px; border-left: 5px solid var(--gold);
+    background: radial-gradient(130% 150% at 0% 0%, rgba(226, 182, 100, .34), transparent 58%),
+                linear-gradient(135deg, #5c2a1e 0%, #3a1b14 50%, #211612 100%);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(210, 170, 95, .18);
+    border-top: 2px solid var(--gold); border-bottom: 1px solid rgba(210, 170, 95, .45); border-radius: 0 4px 0 0; }
+  .today .cater:last-child { margin-bottom: -16px; border-radius: 0 4px 4px 0; }
+  .today .cater::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 226, 160, .26) 50%, transparent 62%) 120% 0 / 250% 100% no-repeat;
+    animation: shine 9s ease-in-out 2s infinite; }
+  .today .cater { display: flex; align-items: center; gap: 16px; }
+  .today .cater .ctext { flex: 1; min-width: 0; }
+  .today .cater .cqr { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; z-index: 1; }
+  .today .cater .cqr img { width: 112px; height: 112px; padding: 6px; background: #fff8ec; border-radius: 6px; image-rendering: pixelated;
+    box-shadow: 0 0 0 2px rgba(210, 170, 95, .85), 0 8px 18px rgba(0, 0, 0, .45); }
+  .today .cater .cqr span { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--gold); text-align: center; line-height: 1.25; }
+  .today .cater .ck { display: flex; align-items: center; gap: 12px; font-family: "Oswald", sans-serif; font-weight: 600; font-size: 16px;
+    letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+  .today .cater .ck::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(210, 170, 95, .8), transparent); }
+  .today .cater .ch { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-style: italic; font-size: 32px; line-height: 1.05;
+    margin-top: 8px; color: #fff4df; text-shadow: 0 2px 14px rgba(0, 0, 0, .55), 0 0 22px rgba(210, 170, 95, .25); }
+  .today .cater .cm { font-size: 19px; color: #ecdcc4; margin-top: 8px; font-weight: 500; line-height: 1.2; }
+  .today .phone { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: baseline;
+    font-family: "Oswald", sans-serif; letter-spacing: .18em; text-transform: uppercase; font-size: 15px; color: var(--ivory-3); }
+  .today .phone:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .today .cater + .phone { margin-top: 0; padding-top: 0; border-top: 0; }
   @keyframes ember { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: .95; } 80% { opacity: .55; }
     100% { opacity: 0; transform: translate(var(--x, 20px), -820px); } }
   /* Rocco's wordmark card: needs nothing from the network. */
@@ -457,6 +517,8 @@
    *   priority  higher shows first in the rotation
    *   enabled   false switches it off
    *   feature   "bh" = the animated Rocco's x Boar's Head brand tile (needs photo)
+   *   live      "soupspot" / "soups" = filled from the tablet's Soup of the Day
+   *   medal     "gold" = gold price circle (scenes with no photo) instead of red
  *   photos    ["a.jpg", "b.jpg"] = rotate the photo: next one each time round
  *   art       { w: photo width in px, x, y: nudge in px, rot: degrees }
  *             (w also sizes a brandImg card, default 430)
@@ -464,6 +526,13 @@
    * its photo did not load, or its item has no price or was removed.
    */
   const PROMOS = [
+    // ----- TV 2: Soup of the Day, live from George's tablet (Today tab). Ported from
+    // Ludwig's, Dec 7. Only shows while a soup is set; skipped if R099 is 86'd.
+    // soupspot: one soup, big photo, a different soup each time round (needs a photo).
+    // soups: the gold-ruled italic list, when there are 2 soups or a soup has no photo.
+    { id: "t-soup-spot", tv: 2, type: "daily", live: "soupspot", priority: 2, seconds: 10, eyebrow: "Soup of the Day",
+      priceId: "R099", focus: "50% 55%" },
+    { id: "t-soups", tv: 2, type: "daily", live: "soups", priority: 2, seconds: 12, eyebrow: "Soups of the Day" },
     // ----- TV 1: 10 scenes, 5 of George's items and 5 videos -----
     // The daily specials swap in for one item on their day, so it stays 10.
     { id: "mon-pizza", tv: 1, type: "daily", days: [1], priority: 10, badge: "Today Only", eyebrow: "Monday Special",
@@ -685,7 +754,7 @@
             { n: "Tuna Fish Hoagie", ids: ["R071"] },
             { n: "Turkey Panini", ids: ["R108"] },
             { n: "Grilled Chicken Sandwich", ids: ["R065"] },
-            { n: "Add-ons: cheese, mushrooms, peppers, bacon", ids: ["R078"], note: 1 }
+            { n: "<b>Add-ons</b> Cheese, mushrooms, peppers, bacon", ids: ["R078"], note: 1, html: 1 }
           ]},
           { h: "Seafood", meta: "With French fries", items: [
             { n: "7 Jumbo Shrimp", ids: ["R100"] }
@@ -818,7 +887,7 @@
     const raw = it.ids.map(id => RS.price(id)).join("|");
     const wide = !out && /\//.test(raw) && it.ids.length === 1;
     return '<div class="row' + (it.sub ? ' sub' : '') + (it.note ? ' note' : '') + (it.hot ? ' hot' : '') + (wide ? ' wide' : '') + (out ? ' out' : '') + '" data-ids="' + it.ids.join(",") + '">' +
-      '<div class="n">' + (it.s ? '<span class="star">&#9733;</span>' : '') + esc(it.n) + '</div>' +
+      '<div class="n">' + (it.s ? '<span class="star">&#9733;</span>' : '') + (it.html ? it.n : esc(it.n)) + '</div>' +
       '<div class="price">' + (out ? OUT_TAG : priceHtml(it)) + '</div>' +
       (it.d ? '<div class="d">' + esc(it.d) + '</div>' : '') + '</div>';
   }
@@ -963,6 +1032,41 @@
     if (!p.priceId || isBrandSpot(p)) return "";
     return p.size ? RS.size(p.priceId, p.size) : RS.price(p.priceId);
   }
+  /* ---------- Soup of the Day (TV 2), ported from Ludwig's Dec 7 ----------
+     The tablet sends soupList [{ name, image }]; image is a jsDelivr link to
+     roccos-assets/soups. Read it from this same site instead (../../soups/). */
+  const SOUP_DIR = "../../soups/";
+  const soupOk = {};                   // src -> true once loaded
+  function soupFile(s) {
+    const f = String((s && s.image) || "");
+    const m = /\/soups\/([^\/?#]+)$/.exec(f);
+    return m ? SOUP_DIR + m[1] : f;
+  }
+  function preloadSoup(src) {
+    if (!src || src in soupOk) return;
+    soupOk[src] = false;
+    const im = new Image();
+    im.onload = () => { soupOk[src] = true; };
+    im.src = src;
+  }
+  function liveSoups() {
+    const s = RS.settings || {};
+    if (RS.isRemoved("R099") || RS.isSoldOut("R099")) return [];
+    const list = Array.isArray(s.soupList) && s.soupList.length ? s.soupList : (s.soup ? [{ name: s.soup, image: s.soupImage || "" }] : []);
+    const out = list.filter(x => x && x.name).slice(0, 4);
+    out.forEach(x => preloadSoup(soupFile(x)));
+    return out;
+  }
+  function soupSrc(s) { const f = soupFile(s); return f && soupOk[f] === true ? f : ""; }
+  function liveOn(p) {
+    const l = liveSoups();
+    if (p.live === "soupspot") return l.some(x => soupSrc(x));
+    if (p.live === "soups") return l.length > 1 || (l.length === 1 && !soupSrc(l[0]));
+    return true;
+  }
+  if (tv === 2) ["cheesesteak", "chicken-noodle", "italian-wedding", "minestrone", "pasta-fagioli", "stuffed-pepper"]
+    .forEach(n => preloadSoup(SOUP_DIR + "soup-" + n + ".webp"));
+
   /** Promos that may show right now, highest priority first. */
   function eligible() {
     let list;
@@ -970,6 +1074,7 @@
     list = PROMOS.filter(p => {
       if (p.enabled === false) return false;
       if (p.tv && p.tv !== tv) return false;
+      if (p.live && !liveOn(p)) return false;
       if (p.days && p.days.indexOf(day) < 0) return false;
       if (p.hours && (hour < p.hours[0] || hour >= p.hours[1])) return false;
       if (p.from && today < p.from) return false;
@@ -1053,6 +1158,10 @@
         '<div class="feat-rule"><i></i><b></b><i></i></div>' +
         '<div class="feat-bh"><img src="' + bh + '" alt=""><div class="shine" style="-webkit-mask-image:url(' + bh + ');mask-image:url(' + bh + ')"></div></div>' +
         '</div>';
+    } else if (p.live === "soups") {
+      art = '<img class="soupbg" alt="" style="display:none"><div class="soupcard"><ul></ul></div>';
+    } else if (p.live === "soupspot") {
+      art = '<div class="clip photo" style="--focus:' + esc(p.focus || "50% 55%") + '"><img alt=""></div>';
     } else if (p.photo) {
       // A full-bleed photo (not a cutout), framed like the video spots, with a
       // slow push-in. For dishes whose cutout sells them short.
@@ -1069,11 +1178,12 @@
     } else if (p.wordmark) {
       art = '<div class="wordmark"><b>Rocco’s</b><span>Pizza</span></div>';
     } else {
-      art = '<div class="medal"><span class="price"></span>' + (p.badge ? '<small>' + esc(p.badge) + '</small>' : '') + '</div>';
+      art = '<div class="medal' + (p.medal === "gold" ? ' gold' : '') + '"><span class="price"></span>' + (p.badge ? '<small>' + esc(p.badge) + '</small>' : '') + '</div>';
     }
-    const medalOnly = !p.video && !p.photo && !p.img && !p.brandImg && !p.wordmark;
-    const title = spot ? (p.brandTitle || "") : (p.title || "");
-    const desc = spot ? "" : (p.desc || "");
+    const medalOnly = !p.video && !p.photo && !p.img && !p.brandImg && !p.wordmark && !p.live;
+    // Live scenes get their words in dressLive (they change from the tablet).
+    const title = p.live === "soups" ? "" : p.live ? " " : spot ? (p.brandTitle || "") : (p.title || "");
+    const desc = p.live ? "" : spot ? "" : (p.desc || "");
     const priced = !!p.priceId && !spot && !medalOnly;
     el.innerHTML = '<div class="art">' + art + '</div><div class="copy">' +
       '<div class="eyebrow">' + (p.badge && !medalOnly && !spot ? '<span class="badge">' + esc(p.badge) + '</span>' : '') +
@@ -1093,6 +1203,7 @@
    */
   function dressSlide(p, el) {
     el.style.setProperty("--dur", secondsOf(p) + "s");
+    if (p.live) dressLive(p, el);
     el.querySelectorAll(".price").forEach(n => { n.innerHTML = RS.money(promoPrice(p)); });
     const t = el.querySelector(".title");
     if (t) {
@@ -1110,6 +1221,36 @@
       const full = Math.min(a.w || 430, 440), w = Math.round(Math.min(full, room / tall));
       plate.style.width = w + "px";
       plate.style.marginLeft = Math.round((a.x || 0) * w / full) + "px";
+    }
+  }
+
+  /** Tablet words and photos into a live scene (soups). */
+  function dressLive(p, el) {
+    const list = liveSoups();
+    const eb = el.querySelector(".eyebrow span");
+    if (p.live === "soups") {
+      if (eb) eb.textContent = list.length > 1 ? "Soups of the Day" : "Soup of the Day";
+      const ul = el.querySelector(".soupcard ul");
+      ul.innerHTML = list.map((s, i) => '<li style="animation-delay:' + (0.5 + i * 0.12).toFixed(2) + 's"><span class="nm">' + esc(s.name) + '</span></li>').join("");
+      const bg = el.querySelector(".soupbg"), withPhoto = list.find(x => soupSrc(x));
+      if (withPhoto) { const f = soupSrc(withPhoto); if (bg.getAttribute("src") !== f) bg.src = f; bg.style.display = ""; }
+      else bg.style.display = "none";
+      // No soup photo at all: the bigger centered "solo" look.
+      const solo = !withPhoto && list.length <= 3;
+      el.querySelector(".soupcard").classList.toggle("solo", solo);
+      const room = el.querySelector(".art").clientHeight - 24;
+      let sz = solo ? [76, 66, 56][list.length - 1] || 56 : list.length <= 4 ? 46 : 40;
+      ul.style.setProperty("--sz", sz + "px");
+      while (ul.offsetHeight > room && sz > 24) { sz -= 2; ul.style.setProperty("--sz", sz + "px"); }
+    } else if (p.live === "soupspot") {
+      const spots = list.filter(x => soupSrc(x));
+      if (!spots.length) return;
+      const total = heroList.reduce((n, x) => n + secondsOf(x), 0) || 1;
+      const s = spots[Math.floor(Date.now() / 1000 / total) % spots.length];
+      const img = el.querySelector(".clip.photo > img"), src = soupSrc(s);
+      if (img && img.getAttribute("src") !== src) img.src = src;
+      const t = el.querySelector(".title");
+      if (t) t.textContent = s.name;
     }
   }
 
@@ -1259,10 +1400,25 @@
       else if (RS.price("R017")) main = line("Gluten Free", "10″ Gluten Free Pizza", "R017", "All pasta dishes available gluten free");
     }
     const banner = tv === 2 && RS.settings.banner ? '<div class="s banner">' + esc(RS.settings.banner) + '</div>' : "";
-    return main + banner + '<div class="phone">Pickup &amp; Delivery<b>610-935-2202</b></div>' +
+    return cateringPanel() + main + banner + '<div class="phone">Pickup &amp; Delivery<b>610-935-2202</b></div>' +
       '<div class="favkey"><span>&#9733;</span> Rocco’s Favorites</div>';
   }
   function drawToday() { document.getElementById("today").innerHTML = todayCard(); }
+
+  /*
+   * "Now Booking" catering panel at the top of the Today card (Ludwig's look,
+   * Dec 7). Fixed words for now (no tablet setting yet): holiday wording from
+   * Nov 20 to Dec 31, otherwise "your next party". CATER_QR: put a QR Tiger
+   * dynamic code (boards/img/qr-catering.png) here once it exists; empty = no QR.
+   */
+  const CATER_QR = "";
+  function cateringPanel() {
+    const md = RS.today().slice(5);
+    const headline = md >= "11-20" ? "Let Rocco’s cater your holiday party" : "Let Rocco’s cater your next party";
+    const qr = CATER_QR ? '<div class="cqr"><img src="' + IMG + CATER_QR + '" alt="" onerror="this.parentNode.remove()"><span>Scan for<br>catering</span></div>' : "";
+    return '<div class="cater"><div class="ctext"><div class="ck">Now Booking</div><div class="ch">' + esc(headline) + '</div>' +
+      '<div class="cm">Call ahead to book your date</div></div>' + qr + '</div>';
+  }
 
   /* ---------- diagnostics (&debug=1 only) ---------- */
   let feedAt = 0;
