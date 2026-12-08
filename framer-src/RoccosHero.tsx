@@ -21,6 +21,8 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  * Removed: rotating turkey club photos, embers, parallax.
  *
  * Headline: "|" starts a new line, *word* becomes the gold italic accent.
+ * Text controls were renamed (heroEyebrow, heroHeadline, heroSubheadline) on Dec 7 so the old
+ * hero's saved text ("Artisan pizza...", "since 1990") stops overriding the new defaults.
  *
  * Theme values are inlined below for now (same as framer-src/RoccosTheme.tsx).
  * Homepage section IDs used by the nav: #reviews (RoccosReviews), #contact (RoccosFooter).
@@ -96,9 +98,9 @@ const PHONE_MQ = "(max-width: 899px)"
 export default function RoccosHero(props) {
     const {
         logoImage,
-        eyebrowText,
-        headlineText,
-        subheadlineText,
+        heroEyebrow,
+        heroHeadline,
+        heroSubheadline,
         phone,
         featureTitle,
         featureLabel,
@@ -208,15 +210,15 @@ export default function RoccosHero(props) {
                 <div className="rh-copy">
                     <div className="rh-eyebrow rh-in" style={{ "--d": "60ms" } as any}>
                         <span className="rh-rule" />
-                        {eyebrowText}
+                        {heroEyebrow}
                     </div>
 
                     <h1 className="rh-h1 rh-in" style={{ "--d": "160ms" } as any}>
-                        <Headline text={headlineText} />
+                        <Headline text={heroHeadline} />
                     </h1>
 
                     <p className="rh-sub rh-in" style={{ "--d": "280ms" } as any}>
-                        {subheadlineText}
+                        {heroSubheadline}
                     </p>
 
                     <div className="rh-ctas rh-in" style={{ "--d": "400ms" } as any}>
@@ -614,18 +616,18 @@ addPropertyControls(RoccosHero, {
         type: ControlType.Image,
         title: "Logo",
     },
-    eyebrowText: {
+    heroEyebrow: {
         type: ControlType.String,
         title: "Eyebrow",
         defaultValue: "517 Kimberton Rd, Phoenixville",
     },
-    headlineText: {
+    heroHeadline: {
         type: ControlType.String,
         title: "Headline",
         description: "| = new line, *word* = gold italic accent",
         defaultValue: "The pie|your *town*|grew up on.",
     },
-    subheadlineText: {
+    heroSubheadline: {
         type: ControlType.String,
         title: "Subheadline",
         displayTextArea: true,
