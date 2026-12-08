@@ -135,7 +135,7 @@
   .tbl .row .out-tag { font-size: .5em; letter-spacing: .08em; }
   /* A price George just changed pulses three times, then sits still. */
   .row.pchanged .price { animation: pglow 2.4s ease 3; }
-  @keyframes pglow { 50% { color: #fff; text-shadow: 0 0 18px var(--tomato); } }
+  @keyframes pglow { 50% { color: #fff; text-shadow: 0 0 18px var(--gold); } }   /* gold, calmer than red (Dec 7) */
 
   /* Price table (Classics): MED / LG columns */
   .tbl .head { display: grid; grid-template-columns: minmax(0, 1fr) calc(78px * var(--fs)) calc(78px * var(--fs)); margin-top: calc(10px * var(--fs)); }
@@ -167,7 +167,7 @@
   .hero::before { content: ""; position: absolute; left: -160px; top: -60px; width: 860px; height: 760px; pointer-events: none;
     background: radial-gradient(closest-side, rgba(255, 196, 128, .17), rgba(255, 170, 100, .06) 55%, transparent 75%); }
   .hero-logo { position: relative; z-index: 3; height: 108px; flex: none; }
-  .hero-logo img { position: absolute; left: 12px; top: -8px; width: 186px; height: auto; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .6)); }
+  .hero-logo img { position: absolute; left: 18px; top: 8px; width: 150px; height: auto; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .7)); }   /* was 186px (Dec 7) */
 
   .slides { position: relative; flex: 1; min-height: 0; }
   .slide { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; pointer-events: none; }
@@ -277,7 +277,8 @@
     align-items: center; justify-content: flex-start; padding-top: 6px; pointer-events: none; }
   .feat-glow { position: absolute; left: 50%; top: 40px; width: 620px; height: 400px; margin-left: -310px; opacity: 0;
     background: radial-gradient(closest-side, rgba(255, 190, 90, .30), rgba(216, 171, 105, .10) 55%, transparent 78%); }
-  .feat-rocco { width: 330px; margin-bottom: -26px; height: auto; position: relative; filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .85)); }
+  .feat-rocco { width: 250px; margin-bottom: -18px;   /* was 330px (Dec 7): more stage for Boar's Head */
+    height: auto; position: relative; filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .85)); }
   .feat-rule { position: relative; display: flex; align-items: center; gap: 12px; width: 360px; margin: 6px 0 14px; }
   .feat-rule i { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); transform-origin: right center; }
   .feat-rule i + b + i { background: linear-gradient(90deg, var(--gold), transparent); transform-origin: left center; }
@@ -304,7 +305,7 @@
   .slide.feature.on .desc { animation-delay: 3.05s; }
   /* Rocco's logo is already in the scene, so the corner logo steps aside. */
   .hero-logo img { transition: opacity .8s ease; }
-  .hero:has(.slide.feature.on) .hero-logo img { opacity: 0; }
+  .hero:has(.slide.feature.on) .hero-logo img, .hero:has(.slide.logo-card.on) .hero-logo img { opacity: 0; }   /* never two logos on screen */
   @keyframes glow { 50% { transform: scale(1.12); opacity: .7; } }
   @keyframes pop { from { transform: rotate(45deg) scale(0); } to { transform: rotate(45deg) scale(1); } }
   @keyframes land { 0% { opacity: 0; transform: scale(1.3); filter: blur(14px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; filter: none; } }
@@ -1027,7 +1028,7 @@
   function slideFor(p) {
     if (slides[p.id]) return slides[p.id];
     const el = document.createElement("div");
-    el.className = "slide";
+    el.className = "slide" + (p.wordmark ? " logo-card" : "");
     const a = p.art || {};
     const spot = isBrandSpot(p);
     let art;
@@ -1353,7 +1354,9 @@
   const SHOW_SECONDS = 9;
   const SHOW_EVERY = Math.max(20, Number(params.get("showevery")) || 150);
   const SHOW_PARAM = params.get("show") || "";
-  const SHOW_OFF = SHOW_PARAM === "0" || STILL || VIDEO_OFF;
+  // Full-screen reels OFF by default (Brian, Dec 7, same as Ludwig's: the window
+  // carries the video, the menu never disappears). &show=1 or &show=<reel id> brings them back.
+  const SHOW_OFF = SHOW_PARAM === "" || SHOW_PARAM === "0" || STILL || VIDEO_OFF;
   const showEl = document.getElementById("show");
   let showTimer = null, showVideo = null, showEnd = null, lastShowSlot = -1;
   function showList() {
