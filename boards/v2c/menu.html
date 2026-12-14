@@ -448,11 +448,11 @@
    * SPECIALS-ONLY PRICES (George, Dec 14 2026): Clover adds a card fee at the register,
    * so the boards show no regular menu prices, to avoid confusion with the POS total.
    * Only the specials keep their prices: R001 to R007 (Mon to Wed specials and the
-   * pickup deals). Every item, description and SOLD OUT tag stays either way.
+   * pickup deals), plus R099 Soup of the Day. Every item, description and SOLD OUT tag stays either way.
    * NO_PRICES = false brings every price back exactly as before.
    */
   const NO_PRICES = true;
-  const PRICED_IDS = new Set(["R001", "R002", "R003", "R004", "R005", "R006", "R007"]);
+  const PRICED_IDS = new Set(["R001", "R002", "R003", "R004", "R005", "R006", "R007", "R099"]);   // R099 Soup of the Day added Dec 14 (George)
   /** True when these Sheet IDs may show a price on the board. */
   const showPrice = ids => !NO_PRICES || (ids.length > 0 && ids.every(id => PRICED_IDS.has(id)));
   if (NO_PRICES) document.documentElement.classList.add("no-prices");
