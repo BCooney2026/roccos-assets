@@ -204,9 +204,9 @@
   .pricebar small { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 19px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 
   /* Type-only promo (a special with no real photo yet): price medallion */
-  /* No prices (Dec 14): hide what only held a price (size labels, MED/LG headers, price bar, price circle). */
+  /* Specials-only prices (Dec 14): hide what only held a price (size labels, MED/LG headers, price bar, price circle). */
   .no-prices .row .lbl, .no-prices .sizes, .no-prices .tbl .head span:not(:first-child),
-  .no-prices .pricebar, .no-prices .medal { display: none !important; }
+  .no-prices .slide.nop .pricebar, .no-prices .slide.nop .medal { display: none !important; }
   .medal { width: 250px; height: 250px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(circle at 34% 28%, #e85a47, var(--tomato) 48%, #972a1e);
     box-shadow: 0 26px 60px rgba(0, 0, 0, .6), inset 0 0 0 3px rgba(255, 255, 255, .13), 0 0 0 7px rgba(216, 171, 105, .34); color: #fff; }
@@ -445,17 +445,17 @@
   const tv = String(params.get("tv") || "1") === "2" ? 2 : 1;
 
   /*
-   * NO PRICES (George, Dec 14 2026): Clover adds a card fee at the register, so the
-   * boards show no dollar amounts at all, to avoid confusion with the POS total.
-   * Every item, description, special and SOLD OUT tag stays. Prices still come from
-   * the feed (scenes and specials still use them to decide what shows).
-   * Set to false to bring every price back exactly as before.
+   * SPECIALS-ONLY PRICES (George, Dec 14 2026): Clover adds a card fee at the register,
+   * so the boards show no regular menu prices, to avoid confusion with the POS total.
+   * Only the specials keep their prices: R001 to R007 (Mon to Wed specials and the
+   * pickup deals). Every item, description and SOLD OUT tag stays either way.
+   * NO_PRICES = false brings every price back exactly as before.
    */
   const NO_PRICES = true;
-  if (NO_PRICES) {
-    RS.money = () => "";               // every amount on the board prints as nothing
-    document.documentElement.classList.add("no-prices");
-  }
+  const PRICED_IDS = new Set(["R001", "R002", "R003", "R004", "R005", "R006", "R007"]);
+  /** True when these Sheet IDs may show a price on the board. */
+  const showPrice = ids => !NO_PRICES || (ids.length > 0 && ids.every(id => PRICED_IDS.has(id)));
+  if (NO_PRICES) document.documentElement.classList.add("no-prices");
   const DEBUG = params.get("debug") === "1";
   const VIDEO_DIR = "video/";          // clips live in boards/v2c/video
   const VIDEO_OFF = params.get("video") === "0";
@@ -865,7 +865,7 @@
     }).join("");
   }
   function priceHtml(it) {
-    if (it.np || !it.ids.length) return "";
+    if (it.np || !it.ids.length || !showPrice(it.ids)) return "";
     const list = it.ids.map(id => RS.price(id)).filter(Boolean);
     if (!list.length) return "";
     if (list.length > 1 && !list.every(x => x === list[0])) return list.map(RS.money).join(" / ");
@@ -884,7 +884,7 @@
   }
   function tblRow(it) {
     const out = allOut(it);
-    const cell = id => RS.isSoldOut(id) ? OUT_TAG : RS.p(id);
+    const cell = id => RS.isSoldOut(id) ? OUT_TAG : showPrice([id]) ? RS.p(id) : "";
     const cells = out
       ? '<div class="price one">' + OUT_TAG + '</div>'
       : it.ids.length === 2
@@ -1195,7 +1195,8 @@
   function dressSlide(p, el) {
     el.style.setProperty("--dur", secondsOf(p) + "s");
     if (p.live) dressLive(p, el);
-    el.querySelectorAll(".price").forEach(n => { n.innerHTML = RS.money(promoPrice(p)); });
+    el.querySelectorAll(".price").forEach(n => { n.innerHTML = showPrice([p.priceId]) ? RS.money(promoPrice(p)) : ""; });
+    el.classList.toggle("nop", !showPrice([p.priceId]));   // no price bar / circle for non-specials
     const t = el.querySelector(".title");
     if (t) {
       let size = 66; t.style.fontSize = size + "px";
@@ -1381,7 +1382,7 @@
   /* ---------- Today card (always on screen) ---------- */
   function todayCard() {
     const line = (k, t, id, s) => (k ? '<div class="k">' + k + '</div>' : '') +
-      '<div class="t"><span>' + esc(t) + '</span><span class="price">' + RS.p(id) + '</span></div>' +
+      '<div class="t"><span>' + esc(t) + '</span><span class="price">' + (showPrice([id]) ? RS.p(id) : "") + '</span></div>' +
       (s ? '<div class="s">' + s + '</div>' : '');
 
     // TV 2 leads with the soup when George has one set.
