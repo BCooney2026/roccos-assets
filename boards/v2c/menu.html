@@ -204,6 +204,9 @@
   .pricebar small { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 19px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 
   /* Type-only promo (a special with no real photo yet): price medallion */
+  /* No prices (Dec 14): hide what only held a price (size labels, MED/LG headers, price bar, price circle). */
+  .no-prices .row .lbl, .no-prices .sizes, .no-prices .tbl .head span:not(:first-child),
+  .no-prices .pricebar, .no-prices .medal { display: none !important; }
   .medal { width: 250px; height: 250px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(circle at 34% 28%, #e85a47, var(--tomato) 48%, #972a1e);
     box-shadow: 0 26px 60px rgba(0, 0, 0, .6), inset 0 0 0 3px rgba(255, 255, 255, .13), 0 0 0 7px rgba(216, 171, 105, .34); color: #fff; }
@@ -440,6 +443,19 @@
   const PAD_BASE = 5, PAD_MIN = 2, PAD_MAX = 16; // row spacing (px above and below each row)
   const params = new URLSearchParams(location.search);
   const tv = String(params.get("tv") || "1") === "2" ? 2 : 1;
+
+  /*
+   * NO PRICES (George, Dec 14 2026): Clover adds a card fee at the register, so the
+   * boards show no dollar amounts at all, to avoid confusion with the POS total.
+   * Every item, description, special and SOLD OUT tag stays. Prices still come from
+   * the feed (scenes and specials still use them to decide what shows).
+   * Set to false to bring every price back exactly as before.
+   */
+  const NO_PRICES = true;
+  if (NO_PRICES) {
+    RS.money = () => "";               // every amount on the board prints as nothing
+    document.documentElement.classList.add("no-prices");
+  }
   const DEBUG = params.get("debug") === "1";
   const VIDEO_DIR = "video/";          // clips live in boards/v2c/video
   const VIDEO_OFF = params.get("video") === "0";
@@ -886,9 +902,9 @@
       const med = RS.size("R010", "Med"), lg = RS.size("R010", "Large"), sic = RS.price("R012").replace(/\s*each/i, "");
       const extra = RS.price("R013").replace(/\s*extra/i, "");
       const p = v => '<span class="price">' + RS.money(v) + '</span>';
-      body = '<div class="tops"><b>Med ' + p(med) + '</b><span class="sep">•</span><b>Lg ' + p(lg) + '</b><span class="sep">•</span><b>Sicilian ' + p(sic) + '</b><br>' +
+      body = '<div class="tops">' + (NO_PRICES ? '' : '<b>Med ' + p(med) + '</b><span class="sep">•</span><b>Lg ' + p(lg) + '</b><span class="sep">•</span><b>Sicilian ' + p(sic) + '</b><br>') +
         'Mushrooms, pepperoni, sausage, meatballs, ground beef, salami, anchovies, black olives, fresh tomato, extra cheese' +
-        (extra ? '<br><b>Bacon, broccoli or spinach ' + p(extra) + '</b>' : '') + '</div>';
+        (extra ? '<br><b>Bacon, broccoli or spinach' + (NO_PRICES ? '' : ' ' + p(extra)) + '</b>' : '') + '</div>';
     } else if (sec.type === "inline") {
       const sizeStr = RS.price(sec.sizes);
       body = '<div class="sizes">' + sizeStr.split("/").map(part => {
